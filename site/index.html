@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClipDeck 轻稿台 · 多平台视频发布助手｜B站、抖音、小红书、快手投稿管理</title>
+  <meta name="description" content="面向自媒体创作者的开源视频管理与发布工具。用 Chrome 或 Edge 整理本地视频、提取封面，为哔哩哔哩、抖音、小红书和快手分别编辑文案、安排投稿时间并导出发布台账。">
+  <link rel="canonical" href="https://8sh-str.github.io/ClipDeck/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://8sh-str.github.io/ClipDeck/">
+  <link rel="alternate" hreflang="en" href="https://8sh-str.github.io/ClipDeck/en.html">
+  <link rel="alternate" hreflang="x-default" href="https://8sh-str.github.io/ClipDeck/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ClipDeck">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="ClipDeck 轻稿台 · 多平台视频发布助手｜B站、抖音、小红书、快手投稿管理">
+  <meta property="og:description" content="面向自媒体创作者的开源视频管理与发布工具。用 Chrome 或 Edge 整理本地视频、提取封面，为哔哩哔哩、抖音、小红书和快手分别编辑文案、安排投稿时间并导出发布台账。">
+  <meta property="og:url" content="https://8sh-str.github.io/ClipDeck/">
+  <meta property="og:image" content="https://8sh-str.github.io/ClipDeck/library.png">
+  <meta property="og:image:alt" content="ClipDeck 视频库">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"ClipDeck","url":"https://8sh-str.github.io/ClipDeck/","description":"面向自媒体创作者的开源视频管理与发布工具。用 Chrome 或 Edge 整理本地视频、提取封面，为哔哩哔哩、抖音、小红书和快手分别编辑文案、安排投稿时间并导出发布台账。","codeRepository":"https://github.com/8SH-str/ClipDeck","programmingLanguage":"JavaScript","license":"https://github.com/8SH-str/ClipDeck/blob/main/LICENSE","image":"https://8sh-str.github.io/ClipDeck/library.png","inLanguage":"zh-Hans"}</script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="logo" href="./"><img src="logo.svg" width="34" height="34" alt="">ClipDeck</a>
+    <nav>
+      <a href="#setup">安装指南</a>
+      <a href="https://github.com/8SH-str/ClipDeck">GitHub</a>
+      <a href="en.html" lang="en">English</a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <section class="wrap split">
+        <div>
+          <p class="eyebrow">ClipDeck 轻稿台 · 开源视频管理工具</p>
+          <h1>一条视频，<br>四份<span>投稿文案</span></h1>
+          <p>在本地整理素材，为 B 站、抖音、小红书和快手分别写文案、安排时间。最后，回到平台核对并发布。</p>
+          <div class="buttons">
+            <a class="button primary" href="https://github.com/8SH-str/ClipDeck/releases/latest/download/ClipDeck-extension.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载浏览器扩展</a>
+            <a class="button" href="https://github.com/8SH-str/ClipDeck/releases/latest/download/ClipDeck.html">下载单文件版</a>
+          </div>
+          <small>Chrome / Edge 桌面版 · 中文界面 · MIT 开源</small>
+        </div>
+        <a class="screen" href="library.png"><img src="library.png" width="1360" height="820" alt="ClipDeck 本地视频素材库、创作中心和三段示例短片" fetchpriority="high"></a>
+      </section>
+    </div>
+    <section class="wrap split work">
+      <div>
+        <h2>从选封面到记录作品链接</h2>
+        <ol>
+          <li><h3>截取封面，分别写文案</h3>
+          暂停视频，截取当前帧。先把通用标题、简介和标签同步给其他草稿，再按平台修改。</li>
+          <li><h3>看日历，按计划投稿</h3>
+          在日历上查看各平台的计划时间。排期只供参考，不会自动上传或发布。</li>
+          <li><h3>导出投稿包和发布台账</h3>
+          把原片、封面和各平台文案打包成 ZIP。发布后手动更新状态和作品链接，导出 CSV 留存。</li>
+        </ol>
+      </div>
+      <a class="screen" href="editor.png"><img src="editor.png" width="1360" height="820" alt="为哔哩哔哩、抖音、小红书和快手编辑投稿标题、封面、简介与话题标签" loading="lazy"></a>
+    </section>
+    <section id="setup">
+      <div class="wrap reading">
+        <h2>安装与使用</h2>
+        <h3>浏览器扩展</h3>
+        <p>下载并解压扩展包。打开 <code>chrome://extensions</code> 或 <code>edge://extensions</code>，启用「开发者模式」，点「加载已解压的扩展程序」，选择含 <code>manifest.json</code> 的目录。点击工具栏图标，选择示例短片试用。</p>
+        <h3>离线单文件版</h3>
+        <p>用浏览器打开下载的 ClipDeck.html，即可整理和导出素材。单文件版需要手动上传，和扩展版各自保存数据。</p>
+        <h3>视频什么时候会上传？</h3>
+        <p>编辑时素材保存在当前浏览器。扩展的辅助填表功能仍在试验中，只在模拟投稿页测试过。请先确认登录账号，发送后平台可能立即上传视频。请亲自检查文案、封面、标签和可见范围，再点击发布。</p>
+        <p>请保留原片并定期导出备份。清理浏览器数据或卸载扩展可能导致素材丢失。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="logo" href="./"><img src="logo.svg" width="34" height="34" alt="">ClipDeck</a>
+    <nav>
+      <a href="https://github.com/8SH-str/ClipDeck/blob/main/PRIVACY.md">隐私与权限</a>
+      <a href="https://github.com/8SH-str/ClipDeck/releases">版本下载</a>
+      <a href="https://github.com/8SH-str/ClipDeck/issues">反馈问题</a>
+    </nav>
+  </footer>
+</body>
+</html>
