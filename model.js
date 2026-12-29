@@ -20,13 +20,16 @@
     url: '',
   })
   function match(record, status, platform, search) {
-    const q = search.trim().toLowerCase()
+    const normalize = (s) => s.normalize('NFKC').toLowerCase()
+    const terms = normalize(search).trim().split(/\s+/u)
     return Object.entries(record.platforms).some(
       ([k, p]) =>
         (!status || p.status === status) &&
         (!platform || k === platform) &&
-        [record.name, record.filename, platforms[k][0], caption(p), p.url || ''].some((s) =>
-          s.toLowerCase().includes(q),
+        terms.every((term) =>
+          [record.name, record.filename, platforms[k][0], caption(p), p.url || ''].some((s) =>
+            normalize(s).includes(term),
+          ),
         ),
     )
   }
