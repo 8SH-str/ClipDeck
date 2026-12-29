@@ -25,7 +25,7 @@
       ([k, p]) =>
         (!status || p.status === status) &&
         (!platform || k === platform) &&
-        [record.name, record.filename, platforms[k][0], caption(p)].some((s) =>
+        [record.name, record.filename, platforms[k][0], caption(p), p.url || ''].some((s) =>
           s.toLowerCase().includes(q),
         ),
     )

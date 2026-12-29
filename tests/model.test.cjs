@@ -54,3 +54,11 @@ test('reject unsafe or ambiguous post links and incomplete drafts', () => {
 test('calendar dates use local time at midnight', () => {
   assert.equal(dateKey(new Date(2026, 0, 2, 0, 1)), '2026-01-02')
 })
+
+test('find a published link only under its matching platform and status', () => {
+  const r = work()
+  r.platforms.red.url = 'https://example.com/post/ABC123'
+  assert.ok(match(r, 'published', 'red', ' abc123 '))
+  assert.ok(!match(r, '', 'bili', 'abc123'))
+  assert.ok(!match(r, 'draft', '', 'abc123'))
+})
