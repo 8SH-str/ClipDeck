@@ -62,3 +62,10 @@ test('find a published link only under its matching platform and status', () => 
   assert.ok(!match(r, '', 'bili', 'abc123'))
   assert.ok(!match(r, 'draft', '', 'abc123'))
 })
+test('multi-term queries can span fields but never mix platform posts', () => {
+  const r = work()
+  assert.ok(match(r, 'draft', '', ' ＬＡＫＥ　湖面  风景 '))
+  assert.ok(!match(r, '', '', '旅行 湖面'))
+  assert.ok(!match(r, 'ready', '', '湖面'))
+  assert.ok(match(r, 'published', 'red', '   '))
+})
