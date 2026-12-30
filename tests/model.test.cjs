@@ -69,3 +69,15 @@ test('multi-term queries can span fields but never mix platform posts', () => {
   assert.ok(!match(r, 'ready', '', '湖面'))
   assert.ok(match(r, 'published', 'red', '   '))
 })
+
+test('status-only filtering skips captions and multi-term searches read each caption once', () => {
+  const r = work()
+  let reads = 0
+  Object.defineProperty(r.platforms.bili, 'description', {
+    get() { reads++; return '冬日 日出' },
+  })
+  assert.ok(match(r, 'draft', 'bili', ' '))
+  assert.equal(reads, 0)
+  assert.ok(match(r, '', 'bili', '湖面 冬日 日出 冬日'))
+  assert.equal(reads, 1)
+})
