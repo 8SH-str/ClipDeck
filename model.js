@@ -21,17 +21,19 @@
   })
   function match(record, status, platform, search) {
     const normalize = (s) => s.normalize('NFKC').toLowerCase()
-    const terms = normalize(search).trim().split(/\s+/u)
-    return Object.entries(record.platforms).some(
-      ([k, p]) =>
-        (!status || p.status === status) &&
-        (!platform || k === platform) &&
-        terms.every((term) =>
-          [record.name, record.filename, platforms[k][0], caption(p), p.url || ''].some((s) =>
-            normalize(s).includes(term),
-          ),
-        ),
-    )
+    const query = normalize(search).trim()
+    const terms = new Set(query.split(/\s+/u))
+    let shared
+    return Object.entries(record.platforms).some(([k, p]) => {
+      if ((status && p.status !== status) || (platform && k !== platform)) return false
+      if (!query) return true
+      shared ??= [record.name, record.filename].map(normalize)
+      const fields = [...shared, normalize(platforms[k][0]), normalize(caption(p)), normalize(p.url || '')]
+      for (const term of terms) {
+        if (!fields.some((field) => field.includes(term))) return false
+      }
+      return true
+    })
   }
   function safeLink(s) {
     if (!s) return true
