@@ -81,3 +81,13 @@ test('status-only filtering skips captions and multi-term searches read each cap
   assert.ok(match(r, '', 'bili', '湖面 冬日 日出 冬日'))
   assert.equal(reads, 1)
 })
+
+test('platform aliases match whole terms within the selected post', () => {
+  const r = work()
+  assert.ok(match(r, 'draft', '', 'Ｂ站 湖面'))
+  assert.ok(match(r, 'published', '', 'XHS 游记'))
+  assert.ok(match(r, '', '', 'Douyin 旅行'))
+  assert.ok(match(r, '', '', 'Kuaishou 不动'))
+  assert.ok(!match(r, '', '', 'B站 旅行'))
+  assert.ok(!match(r, '', 'red', 'xh'))
+})
