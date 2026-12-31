@@ -7,6 +7,7 @@
     red: ['小红书', 'https://creator.xiaohongshu.com/publish/publish?source=official&target=video'],
     ks: ['快手', 'https://cp.kuaishou.com/article/publish/video'],
   }
+  const aliases = { bili: ['b站', 'bili', 'bilibili'], douyin: ['douyin'], red: ['xhs', 'xiaohongshu'], ks: ['kuaishou'] }
   const labels = { draft: '草稿', ready: '待发布', published: '已发布' }
   const tags = (s) => [...new Set(s.split(/[\s,，#＃、;；]+/u).filter(Boolean))]
   const hashtags = (p) => p.tags.map((t) => '#' + t).join(' ')
@@ -30,7 +31,7 @@
       shared ??= [record.name, record.filename].map(normalize)
       const fields = [...shared, normalize(platforms[k][0]), normalize(caption(p)), normalize(p.url || '')]
       for (const term of terms) {
-        if (!fields.some((field) => field.includes(term))) return false
+        if (!aliases[k].includes(term) && !fields.some((field) => field.includes(term))) return false
       }
       return true
     })
