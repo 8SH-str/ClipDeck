@@ -29,7 +29,8 @@
       if ((status && p.status !== status) || (platform && k !== platform)) return false
       if (!query) return true
       shared ??= [record.name, record.filename].map(normalize)
-      const fields = [...shared, normalize(platforms[k][0]), normalize(caption(p)), normalize(p.url || '')]
+      const fields = [...shared, normalize(platforms[k][0]), normalize(caption(p)), normalize(p.url || ''),
+        labels[p.status], normalize(p.schedule || '')]
       for (const term of terms) {
         if (!aliases[k].includes(term) && !fields.some((field) => field.includes(term))) return false
       }

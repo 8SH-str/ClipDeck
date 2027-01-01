@@ -91,3 +91,11 @@ test('platform aliases match whole terms within the selected post', () => {
   assert.ok(!match(r, '', '', 'B站 旅行'))
   assert.ok(!match(r, '', 'red', 'xh'))
 })
+
+test('search combines planned date, time and status within one platform', () => {
+  const r = work()
+  r.platforms.ks.schedule = '2027-01-02T09:30'
+  assert.ok(match(r, '', '', '快手 待发布 ２０２７-０１-０２ 09:30'))
+  assert.ok(!match(r, '', '', '草稿 2027-01-02'))
+  assert.ok(!match(r, '', 'red', '09:30'))
+})
