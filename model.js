@@ -39,6 +39,7 @@
   }
   function safeLink(s) {
     if (!s) return true
+    if (!/^https?:\/\/[^/\\\s]/i.test(s.trim()) || /[\r\n\t\\]/.test(s)) return false
     try {
       const u = new URL(s)
       return ['http:', 'https:'].includes(u.protocol) && !u.username && !u.password
