@@ -99,3 +99,12 @@ test('search combines planned date, time and status within one platform', () => 
   assert.ok(!match(r, '', '', '草稿 2027-01-02'))
   assert.ok(!match(r, '', 'red', '09:30'))
 })
+
+test('reject malformed pasted links before URL silently repairs them', () => {
+  for (const url of ['https:example.org', 'https:///example.org', 'https:\\example.org', 'https://exa\nmple.org'])
+    assert.equal(safeLink(url), false, url)
+  assert.ok(safeLink(' HTTPS://example.org/中文 '))
+  const r = work()
+  r.platforms.ks.url = 'http:/example.org'
+  assert.throws(() => validate(r), /快手/)
+})
